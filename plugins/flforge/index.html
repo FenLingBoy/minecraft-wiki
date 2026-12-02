@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FlForge Minecraft 锻造插件中文使用手册：图纸、分类、材料防伪、即时与耗时锻造、锻造台取消返还。">
+  <title>FlForge 锻造插件使用手册</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#article-host">跳到正文</a>
+  <header class="topbar">
+    <button class="icon-button mobile-only" id="menu-button" aria-label="打开目录" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="brand" href="#quick-start" aria-label="返回快速开始">
+      <span class="brand-mark">FL</span>
+      <span class="brand-copy"><strong>FlForge</strong><small>锻造插件手册</small></span>
+    </a>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索配置、命令或问题" autocomplete="off" aria-label="搜索 Wiki">
+      <kbd class="search-key">/</kbd>
+      <div class="search-results" id="search-results" hidden></div>
+    </div>
+    <span class="version-badge">v1.0.0</span>
+  </header>
+  <div class="shell">
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Wiki 目录">
+      <nav id="wiki-nav">
+        <p class="nav-label">开始使用</p>
+        <a class="nav-link is-active" href="#quick-start" data-page="quick-start">快速开始</a>
+        <a class="nav-link" href="#install" data-page="install">安装与兼容</a>
+        <a class="nav-link" href="#first-forge" data-page="first-forge">跑通第一次锻造</a>
+        <p class="nav-label">玩法与配置</p>
+        <a class="nav-link" href="#blueprint" data-page="blueprint">图纸与学习</a>
+        <a class="nav-link" href="#categories" data-page="categories">分类与主菜单</a>
+        <a class="nav-link" href="#materials" data-page="materials">材料与防伪</a>
+        <a class="nav-link" href="#recipes" data-page="recipes">配方 recipes</a>
+        <a class="nav-link" href="#gui" data-page="gui">界面与槽位</a>
+        <a class="nav-link" href="#station" data-page="station">锻造台与计时</a>
+        <p class="nav-label">参考</p>
+        <a class="nav-link" href="#commands" data-page="commands">命令与权限</a>
+        <a class="nav-link" href="#troubleshooting" data-page="troubleshooting">常见问题</a>
+        <a class="nav-link" href="#architecture" data-page="architecture">架构与跨版本</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span>构建产物</span>
+        <code>target/FlForge-1.0.0.jar</code>
+      </div>
+    </aside>
+    <main class="content" id="article-host">
+      <nav class="doc-parent-nav" aria-label="上级目录">
+        <a href="../../index.html">Minecraft Wiki 大全</a>
+        <span>/</span>
+        <a href="../index.html">插件文档</a>
+        <span>/</span>
+        <strong>FlForge</strong>
+      </nav>
+      <div class="content-grid">
+        <div id="pages">
+          <section class="wiki-page" id="quick-start" data-title="快速开始" data-group="开始使用">
+            <header class="page-head">
+              <p class="eyebrow">开始使用</p>
+              <h1>从一张图纸到一件成品</h1>
+              <p class="lead">FlForge 是一个配置驱动的锻造插件。玩家先在主菜单选择分类，挑选已学会的图纸，放入符合识别规则的材料，然后选择立即拿成品，或者把任务送进锻造台等待倒计时。</p>
+            </header>
+
+            <div class="callout callout-key">
+              <strong>一句话理解</strong>
+              <p><code>time: 0</code> 的配方即时完成，直接执行奖励指令；<code>time</code> 大于 0 的配方进入锻造台，完成后再领取。两种方式都不会强制关闭锻造页面。</p>
+            </div>
+
+            <h2 id="quick-features">这套插件包含什么</h2>
+            <div class="compare-grid">
+              <div>
+                <h3>图纸解锁</h3>
+                <p>图纸由指令发放，右键学习后消耗 1 张。一个配方可以同时属于多个分类，分类决定它在主菜单出现的位置。</p>
+              </div>
+              <div>
+                <h3>材料防伪</h3>
+                <p>材料必须同时命中展示名、物品类型和 lore 要求。只改名字、没有指定 lore 的假物品不会被计数，也不会被扣除。</p>
+              </div>
+            </div>
+            <div class="compare-grid">
+              <div>
+                <h3>即时锻造</h3>
+                <p>点击锻造按钮后立刻执行 <code>commands</code>，可选直接发放结果物品，适合金币、点券或普通装备。</p>
+              </div>
+              <div>
+                <h3>锻造台</h3>
+                <p>耗时任务保存开始时间、结束时间、结果和材料快照。服务器重启后任务仍在，右键取消可原样返还材料。</p>
+              </div>
+            </div>
+
+            <h2 id="quick-flow">玩家实际会经历什么</h2>
+            <ol class="flow-list">
+              <li><span>1</span><div><strong>获得图纸</strong><p>管理员执行 <code>/flforge give 玩家 配方ID</code>，玩家右键学习。</p></div></li>
+              <li><span>2</span><div><strong>进入分类</strong><p>执行 <code>/flforge</code>，从主菜单选择武器、头盔、饰品等分类。</p></div></li>
+              <li><span>3</span><div><strong>放入材料</strong><p>锻造页会显示每种材料的“需要 / 拥有”，不足时红色提示。</p></div></li>
+              <li><span>4</span><div><strong>开始锻造</strong><p>即时配方直接结算；耗时配方写入锻造台，页面保持打开。</p></div></li>
+              <li><span>5</span><div><strong>领取或取消</strong><p>锻造台左键领取；未完成的右键取消并返还全部材料。</p></div></li>
+            </ol>
+
+            <h2 id="quick-test">五分钟测试</h2>
+            <p>先给自己一张“精铁剑”图纸和两组原版材料：</p>
+            <div class="code-block">
+              <div class="code-head"><span>测试命令</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/flforge give 你的名字 iron_sword 1
+/give 你的名字 iron_ingot 10
+/give 你的名字 stick 5</code></pre>
+            </div>
+            <p>右键图纸学习，然后执行 <code>/flforge</code>，进入“武器”分类，点击“精铁剑”。材料区显示 3 铁锭、1 木棍都满足后，点击下方铁砧开始锻造。</p>
+
+            <div class="callout callout-info">
+              <strong>默认是即时配方</strong>
+              <p>默认的 <code>iron_sword</code> 是 <code>time: 0</code>，成功后通过 <code>give %player% iron_sword 1</code> 发放，锻造页面不会关闭，可以连续锻造。</p>
+            </div>
+          </section>
+          <section class="wiki-page" id="install" data-title="安装与兼容" data-group="开始使用" hidden>
+            <header class="page-head">
+              <p class="eyebrow">开始使用</p>
+              <h1>安装与兼容</h1>
+              <p class="lead">FlForge 编译目标是 Java 8 字节码，依赖 Spigot API 1.12.2，但不使用 1.13+ 才存在的 Bukkit 接口。1.12 到 1.20 的服务端共用同一个 jar。</p>
+            </header>
+
+            <h2 id="install-requirements">运行要求</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>项目</th><th>要求</th></tr></thead>
+                <tbody>
+                  <tr><td>服务端</td><td>Spigot / Paper / Mohist 等 Bukkit 系服务端</td></tr>
+                  <tr><td>游戏版本</td><td>1.12 - 1.20（编译基线 1.12.2）</td></tr>
+                  <tr><td>Java</td><td>Java 8 或更高</td></tr>
+                  <tr><td>经济插件</td><td>不需要，插件本身不扣金币；奖励全部由配方指令完成</td></tr>
+                  <tr><td>前置插件</td><td>无</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="install-steps">安装步骤</h2>
+            <ol class="flow-list">
+              <li><span>1</span><div><strong>放入插件</strong><p>把 <code>FlForge-1.0.0.jar</code> 放进服务器 <code>plugins/</code>。</p></div></li>
+              <li><span>2</span><div><strong>启动一次</strong><p>插件会生成默认配置和示例配方，控制台输出配方、分类、材料数量。</p></div></li>
+              <li><span>3</span><div><strong>改材料与配方</strong><p>把 <code>materials.yml</code> 和 <code>recipes/*.yml</code> 换成你服里的真实物品。</p></div></li>
+              <li><span>4</span><div><strong>重载</strong><p>执行 <code>/flforge reload</code>，不需要重启服务器。</p></div></li>
+            </ol>
+
+            <h2 id="install-files">生成的文件</h2>
+            <div class="code-block">
+              <div class="code-head"><span>plugins/FlForge/</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>config.yml          主配置：GUI 标题、锻造台上限、通知间隔
+messages.yml        全部玩家提示
+materials.yml       材料识别规则
+categories.yml      主菜单分类
+recipes/
+  default.yml       示例配方，可拆成多个文件
+data.yml            玩家已学图纸、锻造任务、材料快照</code></pre>
+            </div>
+
+            <div class="callout callout-warn">
+              <strong>Paper 1.20 的 Legacy 警告</strong>
+              <p>为兼容 1.12，<code>plugin.yml</code> 不写 <code>api-version</code>。Paper 启动时提示 <code>Legacy plugin ... does not specify an api-version</code> 属于预期行为，不影响加载。</p>
+            </div>
+
+            <h2 id="install-version">跨版本差异</h2>
+            <ul class="check-list">
+              <li>1.14+：图纸 ID 与 GUI 标记写入 PersistentDataContainer。</li>
+              <li>1.12：自动回退为隐藏 lore 标记，保证学习与菜单点击仍可用。</li>
+              <li>材料匹配只使用 Bukkit 通用接口，不依赖 NBT-API 或 ProtocolLib。</li>
+              <li>颜色统一使用 legacy <code>&amp;</code> 代码，不依赖 Adventure API。</li>
+            </ul>
+          </section>
+
+          <section class="wiki-page" id="first-forge" data-title="跑通第一次锻造" data-group="开始使用" hidden>
+            <header class="page-head">
+              <p class="eyebrow">开始使用</p>
+              <h1>跑通第一次锻造</h1>
+              <p class="lead">先用默认的原版材料配方确认整条链路正常，再替换成服务器自己的自定义物品。</p>
+            </header>
+
+            <h2 id="first-give">发放并学习图纸</h2>
+            <div class="code-block">
+              <div class="code-head"><span>管理员执行</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/flforge give 玩家名 iron_sword 1</code></pre>
+            </div>
+            <p>玩家背包会出现一张“锻造图纸 · 精铁剑”。右键使用后图纸减少 1 张，并提示“成功学会图纸：精铁剑”。</p>
+
+            <h2 id="first-materials">准备材料</h2>
+            <p>默认配方需要 3 个铁锭和 1 根木棍。可以执行：</p>
+            <div class="code-block">
+              <div class="code-head"><span>测试材料</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/give 玩家名 iron_ingot 10
+/give 玩家名 stick 5</code></pre>
+            </div>
+            <div class="callout callout-info">
+              <strong>原版物品也能识别</strong>
+              <p>默认材料配置开启了 <code>allow-vanilla: true</code>。没有展示名、没有 lore 的原版铁锭会按物品类型直接放行。</p>
+            </div>
+
+            <h2 id="first-open">进入配方并锻造</h2>
+            <ol class="flow-list">
+              <li><span>1</span><div><strong>打开主菜单</strong><p>执行 <code>/flforge</code>，点击“武器”分类。</p></div></li>
+              <li><span>2</span><div><strong>打开配方页</strong><p>配方列表里点击“精铁剑”，进入锻造页面。</p></div></li>
+              <li><span>3</span><div><strong>检查材料</strong><p>27-35 格显示材料图标、需要数量和拥有数量；满足为绿色，不足为红色。</p></div></li>
+              <li><span>4</span><div><strong>点击铁砧</strong><p>点击 49 格“开始锻造”。成功扣除 3 铁锭 + 1 木棍，并执行奖励指令。</p></div></li>
+            </ol>
+
+            <h2 id="first-result">应该看到什么</h2>
+            <div class="before-after">
+              <div><span>锻造前</span><p>背包有 10 铁锭、5 木棍，锻造页材料显示“需要 3 / 拥有 10”。</p></div>
+              <div><span>锻造后</span><p>铁锭变为 7、木棍变为 4，聊天栏提示“锻造成功：精铁剑”，页面仍然打开。</p></div>
+            </div>
+            <p>不关闭页面就可以再次点击铁砧连续锻造。材料不足时只提示缺少数量，不会扣任何物品。</p>
+
+            <h2 id="first-timed">测试耗时锻造</h2>
+            <div class="code-block">
+              <div class="code-head"><span>精铁头盔</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/flforge give 玩家名 iron_helmet 1
+/give 玩家名 iron_ingot 5</code></pre>
+            </div>
+            <p>学习图纸后，在“头盔”分类打开配方并锻造。10 秒倒计时结束后，锻造台会提示完成，左键任务领取精铁头盔。右键未完成任务可取消并返还 5 个铁锭。</p>
+          </section>
+
+          <section class="wiki-page" id="blueprint" data-title="图纸与学习" data-group="玩法与配置" hidden>
+            <header class="page-head">
+              <p class="eyebrow">玩法与配置</p>
+              <h1>图纸与学习</h1>
+              <p class="lead">图纸是配方解锁凭证。只有 <code>blueprint: true</code> 的配方需要图纸；不需要图纸的配方会在图鉴里直接显示，任何人都能锻造。</p>
+            </header>
+
+            <h2 id="blueprint-give">指令获得</h2>
+            <div class="code-block">
+              <div class="code-head"><span>发放图纸</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/flforge give &lt;玩家&gt; &lt;配方ID&gt; [数量]
+/flforge give Steve iron_helmet 1
+/flforge give Steve gold_ring 3</code></pre>
+            </div>
+            <p>数量范围 1-64。目标玩家必须在线，背包满时图纸会掉在脚下。发放者需要 <code>flforge.admin</code>。</p>
+
+            <h2 id="blueprint-learn">学习规则</h2>
+            <ul class="check-list">
+              <li>右键空气或方块使用图纸即可学习。</li>
+              <li>学习成功后图纸减少 1 张，数量为 1 时整张消失。</li>
+              <li>已经学会时再次右键只提示“已学会”，不会消耗图纸。</li>
+              <li>配方不需要图纸时，图纸物品会提示“不需要学习”。</li>
+              <li>图纸 ID 与配方一一对应，配方删除后图纸无法学习。</li>
+            </ul>
+
+            <h2 id="blueprint-categories">一张图纸多个分类</h2>
+            <p>分类写在配方里，不在图纸里单独维护。一个配方写多个分类，就会同时出现在多个分类菜单中：</p>
+            <div class="code-block">
+              <div class="code-head"><span>recipes/default.yml</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>forged_core:
+  name: '&amp;e锻造核心'
+  categories: [misc, accessory]
+  blueprint: true</code></pre>
+            </div>
+            <p>上面的核心既是“其他”也是“饰品”。图鉴中只显示一次，但两个分类都能打开它。</p>
+
+            <h2 id="blueprint-look">图纸外观</h2>
+            <div class="code-block">
+              <div class="code-head"><span>config.yml</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>blueprint:
+  material: PAPER
+  glow: true
+  name: '&amp;6锻造图纸 · &amp;f%recipe%'
+  lore:
+    - '&amp;7右键学习本图纸'
+    - '&amp;7学习后图纸消失并解锁配方'
+    - '&amp;8分类：%categories%'
+    - '&amp;8编号：%id%'</code></pre>
+            </div>
+            <p>支持占位符 <code>%recipe%</code>、<code>%id%</code>、<code>%categories%</code>。修改后执行 <code>/flforge reload</code>，已发放的旧图纸仍按自身保存的 ID 学习。</p>
+
+            <h2 id="blueprint-book">图纸图鉴</h2>
+            <p>主菜单 49 格的图书打开图鉴。图鉴只列“已学会的 blueprint 配方”和“不需要图纸的配方”，未学会的配方不会出现。分类列表则会把未学会配方显示为锁定状态，方便玩家知道要收集什么图纸。</p>
+          </section>
+          <section class="wiki-page" id="categories" data-title="分类与主菜单" data-group="玩法与配置" hidden>
+            <header class="page-head">
+              <p class="eyebrow">玩法与配置</p>
+              <h1>分类与主菜单</h1>
+              <p class="lead">主菜单只读取 <code>categories.yml</code> 中存在的分类。配方上的分类标签决定它进入哪些分类；写了未配置的标签不会报错，但也不会生成菜单入口。</p>
+            </header>
+
+            <h2 id="categories-example">分类配置</h2>
+            <div class="code-block">
+              <div class="code-head"><span>categories.yml</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>categories:
+  weapon:
+    name: '&amp;c武器'
+    icon: IRON_SWORD
+    lore:
+      - '&amp;7查看所有武器配方'
+    order: 1
+  helmet:
+    name: '&amp;b头盔'
+    icon: IRON_HELMET
+    lore:
+      - '&amp;7查看所有头盔配方'
+    order: 2</code></pre>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>字段</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td><code>name</code></td><td>分类显示名，支持颜色代码</td></tr>
+                  <tr><td><code>icon</code></td><td>分类图标材质，使用 Bukkit Material 名称</td></tr>
+                  <tr><td><code>lore</code></td><td>图标下方的说明文本</td></tr>
+                  <tr><td><code>order</code></td><td>排序，数字越小越靠前</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="categories-slots">主菜单槽位</h2>
+            <p>分类按顺序填充 10-16、19-25、28-34、37-43，共 28 个位置；超过会自动分页。</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>槽位</th><th>内容</th></tr></thead>
+                <tbody>
+                  <tr><td>10-43</td><td>分类图标</td></tr>
+                  <tr><td>45</td><td>锻造台入口</td></tr>
+                  <tr><td>48 / 50</td><td>上一页 / 下一页</td></tr>
+                  <tr><td>49</td><td>图纸图鉴</td></tr>
+                  <tr><td>53</td><td>关闭</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="categories-multi">多分类配方</h2>
+            <div class="code-block">
+              <div class="code-head"><span>同一个配方进入多个分类</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>gold_ring:
+  name: '&amp;d金戒指'
+  categories: [accessory, misc]
+  blueprint: true</code></pre>
+            </div>
+            <p>分类 ID 不区分大小写；建议统一小写。分类菜单显示所有配方，包括未学会的锁定配方；图鉴只显示已学会或无需图纸的配方。</p>
+
+            <h2 id="categories-lock">锁定状态</h2>
+            <p>未学会的 blueprint 配方在分类中仍然可见，图标下方显示“未学会图纸（右键图纸学习）”。点击后进入锻造页，但锻造按钮显示“图纸未学会”，不会扣材料。</p>
+          </section>
+          <section class="wiki-page" id="materials" data-title="材料与防伪" data-group="玩法与配置" hidden>
+            <header class="page-head">
+              <p class="eyebrow">玩法与配置</p>
+              <h1>材料与防伪</h1>
+              <p class="lead">材料识别沿用 FlStrengthen 的匹配思路：展示名通配 + 物品类型 + lore 包含。三项同时满足才算材料，避免玩家只改名字冒充服务器材料。</p>
+            </header>
+
+            <h2 id="materials-example">完整示例</h2>
+            <div class="code-block">
+              <div class="code-head"><span>materials.yml</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>materials:
+  forging_core:
+    display-name: '&amp;e%p%锻造核心%p%'
+    material: '*'
+    lore-contains:
+      - '锻造材料'
+      - '不可交易'
+    allow-vanilla: false
+
+  iron_ingot:
+    display-name: '&amp;f铁锭'
+    material: IRON_INGOT
+    lore-contains: []
+    allow-vanilla: true</code></pre>
+            </div>
+
+            <h2 id="materials-fields">字段说明</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>字段</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td><code>display-name</code></td><td>展示名匹配规则，<code>%p%</code> 表示任意文本，颜色代码会被忽略</td></tr>
+                  <tr><td><code>material</code></td><td>Bukkit 材质名称；<code>*</code> 表示不限材质</td></tr>
+                  <tr><td><code>lore-contains</code></td><td>lore 必须包含这里的每一行文本（忽略颜色）</td></tr>
+                  <tr><td><code>allow-vanilla</code></td><td>没有展示名且 lore 为空的原版物品是否按材质放行</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="materials-fake">防伪是怎么生效的</h2>
+            <div class="before-after">
+              <div><span>真材料</span><p>展示名“锻造核心”、lore 同时包含“锻造材料”和“不可交易”、材质不限。三项都满足，计入数量并可被扣除。</p></div>
+              <div><span>假材料</span><p>只把纸改名为“锻造核心”，没有任何 lore。名称通过，但 lore 检查失败，不计入“拥有”，锻造提示材料不足。</p></div>
+            </div>
+            <div class="callout callout-warn">
+              <strong>仍然是展示层防伪</strong>
+              <p>这是基于名称和 lore 的识别，不是数据库绑定。能直接编辑 NBT 的管理员或开发者仍然可以伪造；普通玩家通过铁砧改名无法绕过 lore 检查。</p>
+            </div>
+
+            <h2 id="materials-count">计数与扣除范围</h2>
+            <ul class="check-list">
+              <li>只统计玩家主背包 36 格，不含盔甲栏和副手。</li>
+              <li>锻造页的“拥有”数量实时读取背包，锻造成功后立即刷新。</li>
+              <li>先整体检查所有材料是否满足，再一次性扣除，不会扣一半后失败。</li>
+              <li>扣除时保留物品完整 meta，取消锻造返还的是同一批物品快照。</li>
+            </ul>
+
+            <h2 id="materials-vanilla">原版材料写法</h2>
+            <p>原版铁锭、木棍等物品没有展示名。开启 <code>allow-vanilla: true</code> 后，只要材质匹配且没有 lore 就会放行；如果玩家用铁砧给铁锭改名，则必须满足 <code>display-name</code> 才会被识别。</p>
+          </section>
+          <section class="wiki-page" id="recipes" data-title="配方 recipes" data-group="玩法与配置" hidden>
+            <header class="page-head">
+              <p class="eyebrow">玩法与配置</p>
+              <h1>配方 recipes</h1>
+              <p class="lead"><code>recipes/*.yml</code> 下每个文件可以写多个配方，启动和重载时全部加载。配方 ID 重复时后加载的覆盖前者，并在控制台警告。</p>
+            </header>
+
+            <h2 id="recipes-full">完整字段</h2>
+            <div class="code-block">
+              <div class="code-head"><span>recipes/default.yml</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>recipes:
+  iron_helmet:
+    name: '&amp;b精铁头盔'
+    categories: [helmet]
+    blueprint: true
+    description:
+      - '&amp;7需要一点时间才能打造完成。'
+    time: 10
+    materials:
+      iron_ingot: 5
+    result:
+      material: IRON_HELMET
+      amount: 1
+      name: '&amp;b精铁头盔'
+      lore:
+        - '&amp;7厚重可靠。'
+      glow: false
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 1
+      give: true
+    commands:
+      - 'say %player% 锻造了精铁头盔'
+    reward-commands:
+      - 'give %player% iron_ingot 1'</code></pre>
+            </div>
+
+            <h2 id="recipes-fields">字段说明</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>字段</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td><code>name</code></td><td>配方显示名，用于 GUI、消息和图纸</td></tr>
+                  <tr><td><code>categories</code></td><td>所属分类，可多个</td></tr>
+                  <tr><td><code>blueprint</code></td><td>是否需要先学图纸</td></tr>
+                  <tr><td><code>time</code></td><td>0 为即时；大于 0 为锻造台倒计时秒数</td></tr>
+                  <tr><td><code>materials</code></td><td>材料 ID 到数量的映射，ID 对应 materials.yml</td></tr>
+                  <tr><td><code>result</code></td><td>预览图标与可选直接发放的物品</td></tr>
+                  <tr><td><code>commands</code></td><td>锻造成功后由控制台执行的奖励指令</td></tr>
+                  <tr><td><code>reward-commands</code></td><td>与 commands 合并执行，便于区分奖励</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="recipes-give">result.give 的规则</h2>
+            <div class="formula-box">
+              <p>不写 <code>result.give</code> 时：<code>commands</code> 为空则默认 <code>true</code>，直接发放 result 物品；<code>commands</code> 非空则默认 <code>false</code>，只执行指令。</p>
+              <p>需要“指令发放 + 指令奖励”同时存在时，把 <code>result.give</code> 显式写成 <code>false</code>，避免重复发物品。</p>
+            </div>
+            <p>例如默认精铁剑使用 <code>give: false</code> 和 <code>give %player% iron_sword 1</code>，完全由指令发放成品。</p>
+
+            <h2 id="recipes-time">即时和耗时的区别</h2>
+            <div class="compare-grid">
+              <div>
+                <h3>time: 0</h3>
+                <p>扣材料 → 发放 result（若 give 为 true）→ 执行 commands → 提示成功。锻造页面保持打开，可立刻再次锻造。</p>
+              </div>
+              <div>
+                <h3>time &gt; 0</h3>
+                <p>扣材料 → 写入锻造台任务，保存结束时间、结果物品、指令和材料快照。完成通知只发一次，领取后任务删除。</p>
+              </div>
+            </div>
+
+            <div class="callout callout-info">
+              <strong>任务快照</strong>
+              <p>耗时任务保存的是创建当时的指令和结果物品。重载配置或删除配方后，已经存在的任务仍然可以完成、领取或取消。</p>
+            </div>
+          </section>
+          <section class="wiki-page" id="gui" data-title="界面与槽位" data-group="玩法与配置" hidden>
+            <header class="page-head">
+              <p class="eyebrow">玩法与配置</p>
+              <h1>界面与槽位</h1>
+              <p class="lead">所有菜单都是 54 格箱子界面，使用 InventoryHolder 区分类型。顶部菜单的点击全部取消，Shift 与数字键也无法把物品塞进菜单。</p>
+            </header>
+
+            <h2 id="gui-forge-map">锻造页槽位图</h2>
+            <div class="slot-map-wrap">
+              <div class="slot-map" id="slot-map" data-size="54"></div>
+              <div class="slot-legend">
+                <span><i class="slot-equipment"></i>结果预览</span>
+                <span><i class="slot-material"></i>材料</span>
+                <span><i class="slot-boost"></i>溢出提示</span>
+                <span><i class="slot-button"></i>开始锻造</span>
+                <span><i class="slot-message"></i>导航</span>
+              </div>
+            </div>
+
+            <h2 id="gui-main">主菜单</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>槽位</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td>10-16 / 19-25 / 28-34 / 37-43</td><td>分类入口（最多 28 个/页）</td></tr>
+                  <tr><td>45</td><td>锻造台</td></tr>
+                  <tr><td>48 / 50</td><td>上一页 / 下一页</td></tr>
+                  <tr><td>49</td><td>图纸图鉴（只显示已学会和无需图纸配方）</td></tr>
+                  <tr><td>53</td><td>关闭</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="gui-recipes">配方列表</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>槽位</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td>0-44</td><td>配方图标，每页 45 个</td></tr>
+                  <tr><td>45</td><td>返回主菜单</td></tr>
+                  <tr><td>48 / 50</td><td>上一页 / 下一页</td></tr>
+                  <tr><td>49</td><td>页码</td></tr>
+                  <tr><td>53</td><td>关闭</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="gui-forge">锻造页</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>槽位</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td>13</td><td>结果预览，附带耗时、图纸状态和说明</td></tr>
+                  <tr><td>27-35</td><td>材料列表，显示需要/拥有，绿色为足够、红色为不足</td></tr>
+                  <tr><td>26</td><td>材料超过 9 种时的溢出提示</td></tr>
+                  <tr><td>45</td><td>返回主菜单</td></tr>
+                  <tr><td>48</td><td>锻造台</td></tr>
+                  <tr><td>49</td><td>开始锻造（未学图纸时显示锁定）</td></tr>
+                  <tr><td>53</td><td>关闭</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="gui-stay">为什么锻造后不跳转</h2>
+            <p>锻造按钮只刷新当前界面里的材料数量和结果状态，不重新打开菜单。玩家可以连续点击铁砧锻造多件；每次都会重新检查材料、图纸和锻造台容量。只有点击“返回”“锻造台”或“关闭”才会离开当前页面。</p>
+
+            <div class="callout callout-info">
+              <strong>防误触</strong>
+              <p>每个玩家有 250ms 的菜单操作冷却（<code>settings.action-cooldown-ms</code>），避免双击造成重复锻造。双击、拖拽、Shift 移入菜单都会被取消。</p>
+            </div>
+          </section>
+          <section class="wiki-page" id="station" data-title="锻造台与计时" data-group="玩法与配置" hidden>
+            <header class="page-head">
+              <p class="eyebrow">玩法与配置</p>
+              <h1>锻造台与计时</h1>
+              <p class="lead">耗时配方不会把物品“挂”在玩家背包里，而是生成一条任务：记录开始时间、结束时间、材料快照、结果物品和奖励指令。任务写在 data.yml，重启服务器不丢。</p>
+            </header>
+
+            <h2 id="station-lifecycle">任务生命周期</h2>
+            <ol class="flow-list">
+              <li><span>1</span><div><strong>创建</strong><p>检查材料与图纸后扣除材料，把消耗的物品快照存入任务，记录结束时间。</p></div></li>
+              <li><span>2</span><div><strong>计时</strong><p>不依赖在线状态；玩家离线时时间照常走。登录后打开锻造台即可看到剩余时间。</p></div></li>
+              <li><span>3</span><div><strong>完成通知</strong><p>每 5 秒扫描一次在线玩家，完成时发一次聊天提示并标记已通知。</p></div></li>
+              <li><span>4</span><div><strong>领取</strong><p>左键任务：发放结果物品并执行保存的指令，删除任务。</p></div></li>
+              <li><span>5</span><div><strong>取消</strong><p>右键未完成任务：按材料快照原样返还，删除任务。</p></div></li>
+            </ol>
+
+            <h2 id="station-layout">锻造台槽位</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>槽位</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td>0-44</td><td>任务图标，每页 45 条</td></tr>
+                  <tr><td>45</td><td>返回主菜单</td></tr>
+                  <tr><td>48 / 50</td><td>上一页 / 下一页</td></tr>
+                  <tr><td>49</td><td>刷新并显示页码</td></tr>
+                  <tr><td>53</td><td>关闭</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>任务图标下方会显示配方名、状态、剩余时间、返还材料数量。完成的任务带附魔光效，未完成的任务显示倒计时。</p>
+
+            <h2 id="station-cancel">取消与返还</h2>
+            <div class="callout callout-key">
+              <strong>右键取消</strong>
+              <p>未完成任务右键立刻取消并返还全部材料。背包满时剩余物品掉在玩家脚下。已完成任务不能取消，只能领取。</p>
+            </div>
+            <p>返还的是创建任务时保存的物品快照，不是按材料 ID 重新生成。因此自定义名称、lore、附魔、耐久都会原样回来。</p>
+
+            <h2 id="station-limits">数量与配置</h2>
+            <div class="code-block">
+              <div class="code-head"><span>config.yml</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>settings:
+  action-cooldown-ms: 250
+  max-jobs: 5
+  notify-interval-seconds: 5
+  save-interval-seconds: 60</code></pre>
+            </div>
+            <ul class="check-list">
+              <li><code>max-jobs</code> 限制每位玩家同时存在的耗时任务数，默认 5。</li>
+              <li>即时配方不占任务名额。</li>
+              <li>材料、任务变化时立即写盘；另有定时保存兜底。</li>
+              <li>数据文件采用临时文件 + 原子替换，降低写入中断损坏概率。</li>
+            </ul>
+          </section>
+          <section class="wiki-page" id="commands" data-title="命令与权限" data-group="参考" hidden>
+            <header class="page-head">
+              <p class="eyebrow">参考</p>
+              <h1>命令与权限</h1>
+              <p class="lead">主命令 <code>/flforge</code>，别名 <code>/dz</code>、<code>/duanzao</code>。玩家命令默认开放，管理命令默认仅 OP。</p>
+            </header>
+
+            <h2 id="commands-table">命令表</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>命令</th><th>权限</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td><code>/flforge</code></td><td><code>flforge.use</code></td><td>打开锻造主菜单</td></tr>
+                  <tr><td><code>/flforge open [玩家]</code></td><td>自己：use；他人：admin</td><td>打开主菜单</td></tr>
+                  <tr><td><code>/flforge station [玩家]</code></td><td>自己：station；他人：admin</td><td>打开锻造台</td></tr>
+                  <tr><td><code>/flforge give &lt;玩家&gt; &lt;配方ID&gt; [数量]</code></td><td><code>flforge.admin</code></td><td>发放图纸</td></tr>
+                  <tr><td><code>/flforge learnall &lt;玩家&gt;</code></td><td><code>flforge.admin</code></td><td>解锁全部图纸</td></tr>
+                  <tr><td><code>/flforge list</code></td><td>无</td><td>列出已加载配方</td></tr>
+                  <tr><td><code>/flforge reload</code></td><td><code>flforge.admin</code></td><td>重载配置</td></tr>
+                  <tr><td><code>/flforge help</code></td><td>无</td><td>命令帮助</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="commands-permissions">权限节点</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>权限</th><th>默认</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td><code>flforge.use</code></td><td>true</td><td>打开主菜单</td></tr>
+                  <tr><td><code>flforge.forge</code></td><td>true</td><td>执行锻造</td></tr>
+                  <tr><td><code>flforge.blueprint</code></td><td>true</td><td>学习图纸</td></tr>
+                  <tr><td><code>flforge.station</code></td><td>true</td><td>打开锻造台</td></tr>
+                  <tr><td><code>flforge.admin</code></td><td>op</td><td>发图纸、全解锁、重载、操作他人菜单</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="commands-admin">管理员发放流程</h2>
+            <div class="code-block">
+              <div class="code-head"><span>常用组合</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/flforge give Steve iron_sword 1
+/flforge give Steve iron_helmet 1
+/flforge list
+/flforge reload</code></pre>
+            </div>
+            <p>配方 ID 可以用 <code>/flforge list</code> 查看；Tab 补全支持玩家名和配方 ID。图纸发放给离线玩家会提示找不到在线玩家。</p>
+
+            <h2 id="commands-messages">提示文本</h2>
+            <p>所有玩家提示在 <code>messages.yml</code>。支持 <code>%player%</code>、<code>%recipe%</code>、<code>%amount%</code>、<code>%time%</code>、<code>%missing%</code>、<code>%max%</code>、<code>%categories%</code> 等占位符，颜色使用 <code>&amp;</code>。</p>
+            <div class="callout callout-info">
+              <strong>重载范围</strong>
+              <p><code>/flforge reload</code> 会重新读取 config、messages、materials、categories 和 recipes，不会清空玩家已学图纸或锻造任务。</p>
+            </div>
+          </section>
+          <section class="wiki-page" id="troubleshooting" data-title="常见问题" data-group="参考" hidden>
+            <header class="page-head">
+              <p class="eyebrow">参考</p>
+              <h1>常见问题</h1>
+              <p class="lead">先看控制台加载数量，再看材料名称与 lore，最后检查图纸和锻造台容量。绝大多数问题都能按这三步定位。</p>
+            </header>
+
+            <h2 id="faq-load">启动后没有配方或分类</h2>
+            <p>控制台应出现：</p>
+            <div class="code-block">
+              <div class="code-head"><span>正常日志</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>[FlForge] 已加载 7 种锻造材料。
+[FlForge] 已加载 8 个锻造分类。
+[FlForge] 已加载 5 个锻造配方。
+[FlForge] FlForge 已启动：配方 5 个，分类 8 个，材料 7 种。</code></pre>
+            </div>
+            <ul class="check-list">
+              <li>配方文件必须放在 <code>plugins/FlForge/recipes/</code>，扩展名 <code>.yml</code>。</li>
+              <li>顶层必须是 <code>recipes:</code>，或直接写配方 ID 也可被兼容读取。</li>
+              <li>YAML 缩进错误会让整个文件解析失败，控制台会打印文件名与异常。</li>
+              <li>改完执行 <code>/flforge reload</code>，确认数量变化。</li>
+            </ul>
+
+            <h2 id="faq-materials">材料明明有，却显示不足</h2>
+            <p>按顺序检查：</p>
+            <ol class="flow-list">
+              <li><span>1</span><div><strong>展示名</strong><p>材料的 display-name 是否与实际物品名一致；颜色代码会被忽略，<code>%p%</code> 代表任意文本。</p></div></li>
+              <li><span>2</span><div><strong>物品类型</strong><p><code>material</code> 是否写对。自定义物品底层可能是 PAPER、STICK 等，不能想当然。</p></div></li>
+              <li><span>3</span><div><strong>lore</strong><p><code>lore-contains</code> 的每一行都必须出现在物品 lore 中，少一行都不行。</p></div></li>
+              <li><span>4</span><div><strong>槽位</strong><p>材料必须在主背包 36 格内，盔甲栏和副手不计入。</p></div></li>
+            </ol>
+
+            <h2 id="faq-blueprint">图纸学不了</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+                <tbody>
+                  <tr><td>提示未知配方</td><td>图纸保存的配方 ID 已被删除或改名</td><td>恢复配方或重新发放图纸</td></tr>
+                  <tr><td>提示已学会</td><td>玩家已经解锁</td><td>正常，图纸未消耗</td></tr>
+                  <tr><td>右键无反应</td><td>物品不是插件生成的图纸</td><td>用 <code>/flforge give</code> 发放</td></tr>
+                  <tr><td>提示不需要学习</td><td>配方 <code>blueprint: false</code></td><td>该配方无需图纸</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="faq-station">锻造台相关</h2>
+            <ul class="check-list">
+              <li><strong>提示锻造台已满</strong>：同时存在的耗时任务达到 <code>max-jobs</code>，先领取或取消。</li>
+              <li><strong>右键没有取消</strong>：任务已完成时不能取消，只能左键领取。</li>
+              <li><strong>任务不见了</strong>：确认没有换号、没有手动编辑 data.yml；任务按 UUID 保存。</li>
+              <li><strong>完成没提示</strong>：通知任务每 5 秒扫描在线玩家，且每条任务只提示一次。</li>
+            </ul>
+
+            <h2 id="faq-gui">菜单点不动或物品被拿走</h2>
+            <p>正常情况顶部菜单的点击应全部取消。如果玩家仍能拿走物品，确认没有其他插件用同一标题或相同槽位接管界面；本插件用 InventoryHolder 判断归属，不依赖标题文本。</p>
+
+            <h2 id="faq-legacy">1.12 图纸提示或 lore 多一行</h2>
+            <p>1.12 没有 PersistentDataContainer，插件回退为 lore 标记保存图纸 ID。这一行是识别所需，不影响学习；1.14+ 使用 PDC，不会出现在 lore。</p>
+
+            <div class="callout callout-warn">
+              <strong>不要直接编辑在线玩家的 data.yml</strong>
+              <p>服务器运行时会周期性覆盖数据文件。需要改任务或已学图纸时，先停服再编辑，或者写一个管理命令来操作。</p>
+            </div>
+          </section>          <section class="wiki-page" id="architecture" data-title="架构与跨版本" data-group="参考">
+            <header class="page-head">
+              <p class="eyebrow">参考</p>
+              <h1>架构、跨版本与构建</h1>
+              <p class="lead">FlForge 沿用 FlStrengthen 的工程约束：以 Spigot 1.12.2 API 编译、输出 Java 8 字节码、配置驱动、用 InventoryHolder 判定界面归属。同一份 JAR 面向 1.12 与 1.13+ 服务端。</p>
+            </header>
+
+            <div class="callout callout-info">
+              <strong>设计目标</strong>
+              <p>可变化的内容全部放进 YAML：分类、材料识别规则、配方、提示文本和 GUI 标题。Java 代码只负责加载、匹配、渲染与任务持久化，新增一件装备通常不需要重新编译。</p>
+            </div>
+
+            <h2 id="arch-packages">包结构与职责</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>包</th><th>职责</th></tr></thead>
+                <tbody>
+                  <tr><td><code>cn.fl.forge</code></td><td><code>FlForgePlugin</code> 入口：释放默认配置、按顺序加载注册表、注册命令与监听器、启动通知与保存调度。</td></tr>
+                  <tr><td><code>command</code></td><td><code>FlForgeCommand</code> 解析 <code>/flforge</code> 子命令、检查权限、提供 Tab 补全。</td></tr>
+                  <tr><td><code>config</code></td><td><code>FlSettings</code> 读取 config.yml；<code>FlMessages</code> 读取 messages.yml 并发送带颜色文本。</td></tr>
+                  <tr><td><code>model</code></td><td>配方、分类、材料、任务四类实体，以及 Recipe / Category / Material 三个注册表。</td></tr>
+                  <tr><td><code>data</code></td><td><code>FlPlayerProfile</code> 保存已学图纸与锻造任务；<code>FlPlayerDataStore</code> 负责 data.yml 的读取、定时保存与原子替换。</td></tr>
+                  <tr><td><code>item</code></td><td>物品创建、颜色/声音兼容、材料名称与 lore 匹配、图纸 ID 与物品 Base64 编解码。</td></tr>
+                  <tr><td><code>gui</code></td><td><code>FlGuiService</code> 渲染主菜单、分类、图鉴、锻造页、锻造台；<code>FlGuiHolder</code> 标识界面归属；两个 Listener 处理点击、拖拽和图纸右键学习。</td></tr>
+                  <tr><td><code>service</code></td><td><code>FlForgeService</code> 锻造事务：校验权限/图纸/材料，扣除材料快照，即时发奖或写入任务，领取与取消返还。</td></tr>
+                  <tr><td><code>util</code></td><td>颜色文本、时间格式化、PDC 与 lore 标签读写。</td></tr>
+                </tbody>
+              </table>
+            </div>            <h2 id="arch-flow">一次锻造的数据流</h2>
+            <ol class="flow-list">
+              <li><strong>启动加载</strong>：<code>saveDefaultConfig()</code> 与 <code>saveIfMissing()</code> 只补齐缺失文件，不覆盖已有 YAML；随后依次加载 messages、materials、categories、recipes，任一配置抛错就禁用插件并在控制台打印原因。</li>
+              <li><strong>打开界面</strong>：命令或已有界面调用 <code>FlGuiService.openMain/openCategory/openBook/openForge/openStation</code>，每个界面创建带 <code>FlGuiHolder</code> 的 54 格 Inventory，渲染按钮时用 <code>FlTags</code> 写入 action、分类 ID、配方 ID、任务 ID 和页码增量。</li>
+              <li><strong>点击判定</strong>：<code>FlGuiListener</code> 先看 TopInventory 的 holder 是否为 <code>FlGuiHolder</code>，再统一取消事件，最后按物品上的 action 标签分派。归属判断不依赖标题文本，避免与其他插件撞标题。</li>
+              <li><strong>开始锻造</strong>：<code>FlForgeService.forge()</code> 检查 <code>flforge.forge</code> 权限、图纸是否已学、锻造台任务是否达到 <code>max-jobs</code>，再按材料定义统计背包。</li>
+              <li><strong>扣除材料</strong>：<code>takeMaterials()</code> 只扣除通过 <code>FlNameMatcher</code> 校验的物品，并把实际扣除的 ItemStack 复制成快照保存，取消时按快照原样返还，不按配置重新生成。</li>
+              <li><strong>即时或计时</strong>：<code>time: 0</code> 直接发放结果物品并执行奖励指令；<code>time &gt; 0</code> 生成 <code>FlForgeJob</code>（结果图标、材料快照、奖励指令、结束时间）写入玩家档案并落盘。</li>
+              <li><strong>领取与取消</strong>：锻造台左键领取，任务未完成时提示剩余时间；右键取消只允许未完成任务，移除任务并返还快照材料，背包满则掉落在脚下。</li>
+            </ol>
+
+            <div class="callout callout-key">
+              <strong>页面不跳转的原因</strong>
+              <p><code>forge</code> 动作执行后只调用 <code>refreshOpenForge()</code> 重绘当前 Inventory，不关闭也不重新打开界面。因此玩家可以在同一页连续锻造，材料数量实时刷新。</p>
+            </div>
+
+            <h2 id="arch-persist">数据持久化</h2>
+            <p>玩家数据保存在 <code>plugins/FlForge/data.yml</code>，根节点是 <code>players.&lt;UUID&gt;</code>。每个玩家包含 <code>name</code>、<code>learned</code>（已学配方 ID 列表）和 <code>jobs</code>（任务列表）。任务里的图标、材料快照和结果物品都经过 Base64 序列化，保证重启后还能原样返还与发放。</p>
+
+            <div class="code-block">
+              <div class="code-head"><span>plugins/FlForge/data.yml（结构示意）</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>players:
+  00000000-0000-0000-0000-000000000000:
+    name: Steve
+    learned:
+      - iron_sword
+      - iron_helmet
+    jobs:
+      - id: 8f14e45f-ea3a-4c1b-9d31-2a6b7c8d9e0f
+        recipe: iron_helmet
+        name: '&f精铁头盔'
+        start: 1764660000000
+        end: 1764660060000
+        notified: false
+        icon: '...base64...'
+        materials: '...base64...'
+        results: '...base64...'
+        commands:
+          - 'give %player% iron_helmet 1'</code></pre>
+            </div>
+
+            <p>写入采用 <code>data.yml.tmp</code> 加 <code>ATOMIC_MOVE</code> 的方式替换，避免服务器在保存途中被强制关闭留下半个文件。保存时机有三处：锻造/领取/取消后立即保存、每 <code>save-interval-seconds</code> 秒定时保存、插件禁用时保存。</p>
+
+            <h2 id="arch-scheduler">调度与线程</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>任务</th><th>周期</th><th>行为</th></tr></thead>
+                <tbody>
+                  <tr><td>完成通知</td><td><code>notify-interval-seconds</code>，默认 5 秒</td><td>扫描在线玩家的任务，对刚完成且未通知的任务发送提示并标记 <code>notified</code>，同时刷新已打开的锻造台。</td></tr>
+                  <tr><td>定时保存</td><td><code>save-interval-seconds</code>，默认 60 秒</td><td>把内存中的玩家档案写入 data.yml。</td></tr>
+                  <tr><td><code>/flforge reload</code></td><td>手动触发</td><td>重新读取 YAML 并重启以上两个调度；玩家数据保留，不重新加载 data.yml。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>所有 Bukkit API 调用都在主线程完成，没有异步访问 Inventory 或 Player 的代码路径。计时使用绝对时间戳（<code>endAt</code>），服务器重启后剩余时间仍然正确。</p>            <h2 id="arch-version">跨版本兼容策略</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>能力</th><th>1.12.2</th><th>1.14+</th><th>实现方式</th></tr></thead>
+                <tbody>
+                  <tr><td>图纸 ID 存储</td><td>lore 隐藏标记</td><td>PersistentDataContainer</td><td><code>FlTags</code> 用反射探测 PDC 类；取不到或调用失败时，写入 <code>&amp;8[FlForge:key=value]</code> lore 行。读取时先试 PDC，再回退 lore。</td></tr>
+                  <tr><td>材料匹配</td><td colspan="2">名称 + 类型 + lore 三条件</td><td><code>FlNameMatcher</code> 把 <code>%p%</code> 编译成正则，匹配前用 <code>ChatColor.stripColor</code> 去掉颜色码；lore 要求每一行都包含。</td></tr>
+                  <tr><td>GUI 填充物</td><td colspan="2">自动降级</td><td>先按配置解析，失败则用 <code>STAINED_GLASS_PANE</code>，再失败用 <code>GLASS</code>；空字符串可关闭填充。</td></tr>
+                  <tr><td>颜色文本</td><td colspan="2"><code>&amp;</code> 颜色码</td><td><code>ChatColor.translateAlternateColorCodes</code>，不依赖 Adventure 或 MiniMessage。</td></tr>
+                  <tr><td>音效与 ItemFlag</td><td colspan="2">按版本探测</td><td><code>Sound.valueOf</code> 与 <code>ItemFlag.valueOf</code> 都包在 try/catch 中，不存在的枚举静默跳过，不影响主流程。</td></tr>
+                  <tr><td>字节码</td><td colspan="2">Java 8</td><td>maven-compiler-plugin 设置 <code>source/target 8</code>，不使用 var、record、switch 表达式等新语法。</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-warn">
+              <strong>1.13 材质改名</strong>
+              <p>1.13 起 <code>WOOL</code>、<code>STAINED_GLASS_PANE</code> 等旧名称被拆分。配方里请优先写目标版本存在的名称；如果同一份配置要同时跑 1.12 和 1.13+，物品类型可用 <code>*</code> 放宽，名称与 lore 仍会拦截假物品。</p>
+            </div>
+
+            <h2 id="arch-build">构建与验证</h2>
+            <p>仓库使用 Maven，依赖只有 <code>spigot-api 1.12.2-R0.1-SNAPSHOT</code>（provided）。离线构建命令：</p>
+            <div class="code-block">
+              <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>mvn -o -DskipTests package</code></pre>
+            </div>
+            <p>产物固定为 <code>target/FlForge-1.0.0.jar</code>。当前构建结果：77,980 字节，24 个 Java 类，资源包含 config / messages / materials / categories / recipes/default.yml。</p>
+
+            <h3 id="arch-tested">已执行的验证</h3>
+            <ul class="check-list">
+              <li>Paper 1.20.1 + Java 21 加载成功：5 个配方、8 个分类、7 种材料；<code>/flforge list</code> 与 <code>/flforge reload</code> 正常。</li>
+              <li>图纸发放、右键学习、图纸消失，已学配方进入图鉴。</li>
+              <li>即时配方扣 3 铁锭 + 1 木棍并执行 <code>give</code>，界面保持打开；同一页连续锻造 2 次，材料按次扣除。</li>
+              <li>耗时配方进入锻造台，完成通知后左键领取成功；右键取消返还全部材料并从任务列表移除。</li>
+              <li>防伪：名称与 lore 正确的自定义材料可锻造；只改名、缺 lore 的假材料提示材料不足。</li>
+            </ul>
+            <p><strong>未执行：</strong>Paper 1.12.2 运行时实测。本机只有 JDK 11/17/21，没有 Java 8 运行环境；代码按 1.12.2 API 编译，PDC 回退路径已在 1.20.1 上通过强制分支验证，但 1.12 服务端的实际加载仍需在 Java 8 环境复测。</p>
+
+            <h2 id="arch-extend">扩展点</h2>
+            <div class="compare-grid">
+              <div>
+                <h3>加一个分类</h3>
+                <p>在 <code>categories.yml</code> 增加一个 id，设置 <code>name</code>、<code>icon</code>、<code>lore</code>、<code>order</code>。主菜单按 order 排序，超过 28 个自动分页。</p>
+              </div>
+              <div>
+                <h3>加一种材料</h3>
+                <p>在 <code>materials.yml</code> 增加条目，写 <code>display-name</code>、<code>material</code>、<code>lore-contains</code>、<code>allow-vanilla</code>。配方里用这个 id 引用。</p>
+              </div>
+              <div>
+                <h3>加一件装备</h3>
+                <p>在 <code>recipes/*.yml</code> 增加配方：<code>categories</code> 可多个，<code>time</code> 决定即时或计时，<code>result</code> 与 <code>commands</code> 决定成品和奖励。</p>
+              </div>
+              <div>
+                <h3>改完立即生效</h3>
+                <p>执行 <code>/flforge reload</code> 重读 YAML；已打开的分类页会保留旧内容，重新进入即可看到新配方。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <aside class="toc" id="toc" aria-label="本页目录">
+          <p>本页内容</p>
+          <nav id="toc-links"></nav>
+        </aside>
+      </div>
+      <footer class="page-footer">
+        <span>FlForge v1.0.0 · Minecraft 1.12 - 1.20</span>
+        <span>配置目录：<code>plugins/FlForge/</code></span>
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

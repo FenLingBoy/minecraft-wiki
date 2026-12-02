@@ -16,8 +16,12 @@ https://fenlingboy.github.io/minecraft-wiki/
 │  └─ hub.js                         全站搜索
 ├─ plugins/
 │  ├─ index.html                     插件文档分类
-│  └─ flstrengthen/
-│     ├─ index.html                  FlStrengthen 独立 Wiki
+│  ├─ flstrengthen/
+│  │  ├─ index.html                  FlStrengthen 独立 Wiki
+│  │  ├─ styles.css
+│  │  └─ app.js
+│  └─ flforge/
+│     ├─ index.html                  FlForge 独立 Wiki
 │     ├─ styles.css
 │     └─ app.js
 └─ .nojekyll                         关闭 Jekyll 处理
@@ -30,9 +34,13 @@ https://fenlingboy.github.io/minecraft-wiki/
 ```text
 Minecraft Wiki 大全
 └─ 插件文档
-   └─ FlStrengthen
+   ├─ FlStrengthen
+   │  ├─ 开始使用
+   │  ├─ 配置手册
+   │  └─ 参考
+   └─ FlForge
       ├─ 开始使用
-      ├─ 配置手册
+      ├─ 玩法与配置
       └─ 参考
 ```
 

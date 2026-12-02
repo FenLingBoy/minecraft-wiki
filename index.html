@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我的世界 Wiki 大全：插件文档、服务端配置、兼容说明与排错知识库。">
+  <meta name="description" content="我的世界 Wiki 大全：Minecraft 插件文档、服务端配置、兼容说明与排错知识库，收录 FlStrengthen 与 FlForge。">
   <title>我的世界 Wiki 大全</title>
   <link rel="stylesheet" href="assets/hub.css">
 </head>
@@ -16,7 +16,7 @@
     </a>
     <nav class="header-nav" aria-label="主导航">
       <a href="index.html" aria-current="page">首页</a>
-      <a class="searchable" href="plugins/index.html" data-title="插件文档" data-group="分类目录" data-search="插件文档 FlStrengthen Paper Mohist Minecraft 强化">插件文档</a>
+      <a class="searchable" href="plugins/index.html" data-title="插件文档" data-group="分类目录" data-search="插件文档 FlStrengthen FlForge Paper Mohist Minecraft 强化 锻造">插件文档</a>
       <a href="https://github.com/FenLingBoy/minecraft-wiki" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
     <div class="hub-search">
@@ -34,19 +34,25 @@
         <h1>我的世界 Wiki 大全</h1>
         <p class="hero-lead">把插件说明、服务端配置和排错经验收在同一个地方。先选分类，再进入具体项目；每个项目保留自己的独立目录与完整文档。</p>
         <div class="hero-actions">
-          <a class="primary-link searchable" href="plugins/flstrengthen/index.html" data-title="FlStrengthen 使用手册" data-group="插件文档" data-search="FlStrengthen 强化插件 装备直升 安装 配置 材料 概率 进阶 GUI 命令 排错 API 1.12 1.20 Paper Mohist">浏览 FlStrengthen</a>
+          <a class="primary-link searchable" href="plugins/flforge/index.html" data-title="FlForge 使用手册" data-group="插件文档" data-search="FlForge 锻造插件 图纸 分类 材料防伪 即时锻造 锻造台 取消返还 安装 配置 命令 排错 1.12 1.20 Paper">浏览 FlForge</a>
+          <a class="secondary-link searchable" href="plugins/flstrengthen/index.html" data-title="FlStrengthen 使用手册" data-group="插件文档" data-search="FlStrengthen 强化插件 装备直升 安装 配置 材料 概率 进阶 GUI 命令 排错 API 1.12 1.20 Paper Mohist">浏览 FlStrengthen</a>
           <a class="secondary-link searchable" href="#knowledge-tree" data-title="知识树" data-group="本站导航" data-search="知识树 分支 子分支 目录结构">查看知识树</a>
         </div>
       </div>
       <div class="tree-panel" aria-label="站点知识树">
-        <div class="tree-panel-head"><span>KNOWLEDGE TREE</span><span>01 / 01 已收录</span></div>
+        <div class="tree-panel-head"><span>KNOWLEDGE TREE</span><span>01 / 02 已收录</span></div>
         <pre class="knowledge-tree"><span class="root">Minecraft Wiki 大全</span>
 ├─ <a class="branch" href="plugins/index.html">插件文档</a>
-│  └─ <a href="plugins/flstrengthen/index.html">FlStrengthen</a>
-│     ├─ <a class="leaf" href="plugins/flstrengthen/index.html#quick-start">快速开始</a>
-│     ├─ <a class="leaf" href="plugins/flstrengthen/index.html#config">配置手册</a>
-│     ├─ <a class="leaf" href="plugins/flstrengthen/index.html#troubleshooting">故障排查</a>
-│     └─ <a class="leaf" href="plugins/flstrengthen/index.html#api">事件 API</a>
+│  ├─ <a href="plugins/flstrengthen/index.html">FlStrengthen</a>
+│  │  ├─ <a class="leaf" href="plugins/flstrengthen/index.html#quick-start">快速开始</a>
+│  │  ├─ <a class="leaf" href="plugins/flstrengthen/index.html#config">配置手册</a>
+│  │  ├─ <a class="leaf" href="plugins/flstrengthen/index.html#troubleshooting">故障排查</a>
+│  │  └─ <a class="leaf" href="plugins/flstrengthen/index.html#api">事件 API</a>
+│  └─ <a href="plugins/flforge/index.html">FlForge</a>
+│     ├─ <a class="leaf" href="plugins/flforge/index.html#quick-start">快速开始</a>
+│     ├─ <a class="leaf" href="plugins/flforge/index.html#materials">材料防伪</a>
+│     ├─ <a class="leaf" href="plugins/flforge/index.html#station">锻造台</a>
+│     └─ <a class="leaf" href="plugins/flforge/index.html#architecture">架构与跨版本</a>
 ├─ 服务端配置 <span class="leaf">整理中</span>
 ├─ 开服基础 <span class="leaf">整理中</span>
 └─ 故障排查 <span class="leaf">整理中</span></pre>
@@ -55,8 +61,8 @@
   </section>
 
   <div class="status-strip" aria-label="站点状态">
-    <div><strong>1</strong><span>已收录项目</span></div>
-    <div><strong>13</strong><span>FlStrengthen 章节</span></div>
+    <div><strong>2</strong><span>已收录项目</span></div>
+    <div><strong>25</strong><span>文档章节</span></div>
     <div><strong>1.12 - 1.20</strong><span>覆盖游戏版本</span></div>
     <div><strong>静态</strong><span>GitHub Pages 部署</span></div>
   </div>
@@ -96,9 +102,34 @@
         <section class="featured-project" aria-labelledby="featured-title">
           <div class="section-head">
             <h2 id="featured-title">最近收录</h2>
-            <p>FlStrengthen v1.2.0</p>
+            <p>FlForge v1.0.0 · FlStrengthen v1.2.0</p>
           </div>
           <article class="project-card">
+            <div class="project-cover">
+              <strong>FF</strong>
+              <span>FORGE<br>PLUGIN DOCS</span>
+            </div>
+            <div class="project-body">
+              <div class="project-heading">
+                <h3>FlForge 使用手册</h3>
+                <span class="badge">完整</span>
+              </div>
+              <p>面向服主与配置人员的锻造插件 Wiki。覆盖图纸发放与学习、多分类主菜单、材料名称与 lore 防伪、即时/计时锻造、锻造台领取与取消返还，以及 1.12 到 1.20 的跨版本实现。</p>
+              <div class="tag-row">
+                <span>Minecraft 1.12 - 1.20</span>
+                <span>Paper</span>
+                <span>Spigot</span>
+                <span>Java 8</span>
+              </div>
+              <div class="project-links">
+                <a class="searchable" href="plugins/flforge/index.html#quick-start" data-title="FlForge 快速开始" data-group="FlForge 使用手册" data-search="快速开始 图纸 材料 锻造 测试">快速开始</a>
+                <a class="searchable" href="plugins/flforge/index.html#blueprint" data-title="FlForge 图纸与学习" data-group="FlForge 使用手册" data-search="图纸 blueprint 学习 消失 多分类 give 图鉴">图纸与学习</a>
+                <a class="searchable" href="plugins/flforge/index.html#materials" data-title="FlForge 材料防伪" data-group="FlForge 使用手册" data-search="材料 materials 防伪 展示名 lore %p% allow-vanilla">材料防伪</a>
+                <a class="searchable" href="plugins/flforge/index.html#station" data-title="FlForge 锻造台" data-group="FlForge 使用手册" data-search="锻造台 计时 领取 右键取消 返还 持久化">锻造台</a>
+                <a class="searchable" href="plugins/flforge/index.html#architecture" data-title="FlForge 架构与跨版本" data-group="FlForge 使用手册" data-search="架构 跨版本 PDC lore Java 8 Spigot 1.12 构建">架构</a>
+              </div>
+            </div>
+          </article>          <article class="project-card">
             <div class="project-cover">
               <strong>FL</strong>
               <span>STRENGTHEN<br>PLUGIN DOCS</span>
@@ -134,22 +165,38 @@
           <div class="tree-panel">
             <pre class="knowledge-tree"><span class="root">Minecraft Wiki 大全</span>
 └─ <span class="branch">插件文档</span>
-   └─ FlStrengthen
+   ├─ FlStrengthen
+   │  ├─ 开始使用
+   │  │  ├─ 快速开始
+   │  │  ├─ 安装与兼容
+   │  │  └─ 跑通第一次强化
+   │  ├─ 配置手册
+   │  │  ├─ config.yml
+   │  │  ├─ materials.yml
+   │  │  ├─ recipes
+   │  │  ├─ advancements
+   │  │  └─ gui
+   │  └─ 参考
+   │     ├─ 运行机制与安全
+   │     ├─ 命令与权限
+   │     ├─ 常见问题
+   │     └─ 开发者事件 API
+   └─ FlForge
       ├─ 开始使用
       │  ├─ 快速开始
       │  ├─ 安装与兼容
-      │  └─ 跑通第一次强化
-      ├─ 配置手册
-      │  ├─ config.yml
-      │  ├─ materials.yml
-      │  ├─ recipes
-      │  ├─ advancements
-      │  └─ gui
+      │  └─ 跑通第一次锻造
+      ├─ 玩法与配置
+      │  ├─ 图纸与学习
+      │  ├─ 分类与主菜单
+      │  ├─ 材料与防伪
+      │  ├─ 配方 recipes
+      │  ├─ 界面与槽位
+      │  └─ 锻造台与计时
       └─ 参考
-         ├─ 运行机制与安全
          ├─ 命令与权限
          ├─ 常见问题
-         └─ 开发者事件 API</pre>
+         └─ 架构与跨版本</pre>
           </div>
         </section>
       </div>
@@ -166,10 +213,23 @@
             <a class="searchable" href="plugins/flstrengthen/index.html#commands" data-title="命令与权限" data-group="FlStrengthen" data-search="命令 权限 LuckPerms fls open reload">命令与权限</a>
           </div>
         </section>
-        <section class="aside-box" aria-labelledby="hub-structure">
+        <section class="aside-box" aria-labelledby="forge-start-links">
+          <h2 id="forge-start-links">FlForge 快速入口</h2>
+          <div class="aside-links">
+            <a class="searchable" href="plugins/flforge/index.html#first-forge" data-title="FlForge 跑通第一次锻造" data-group="FlForge" data-search="第一次锻造 图纸 材料 成品">跑通第一次锻造</a>
+            <a class="searchable" href="plugins/flforge/index.html#blueprint" data-title="FlForge 图纸与学习" data-group="FlForge" data-search="图纸 学习 消失 多分类 图鉴">图纸与学习</a>
+            <a class="searchable" href="plugins/flforge/index.html#materials" data-title="FlForge 材料防伪" data-group="FlForge" data-search="材料 防伪 展示名 lore 通配符">材料防伪</a>
+            <a class="searchable" href="plugins/flforge/index.html#station" data-title="FlForge 锻造台与计时" data-group="FlForge" data-search="锻造台 计时 领取 取消 返还">锻造台与计时</a>
+            <a class="searchable" href="plugins/flforge/index.html#architecture" data-title="FlForge 架构与跨版本" data-group="FlForge" data-search="架构 跨版本 PDC lore Java 8 构建">架构与跨版本</a>
+          </div>
+        </section>        <section class="aside-box" aria-labelledby="hub-structure">
           <h2 id="hub-structure">独立存放规则</h2>
           <pre class="mini-tree">plugins/
-└─ flstrengthen/
+├─ flstrengthen/
+│  ├─ index.html
+│  ├─ styles.css
+│  └─ app.js
+└─ flforge/
    ├─ index.html
    ├─ styles.css
    └─ app.js</pre>
