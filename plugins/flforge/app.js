@@ -245,6 +245,7 @@
     states[45] = ["message", "返回"];
     states[48] = ["message", "锻造台"];
     states[49] = ["button", "锻造"];
+    states[51] = ["button", "一键领取"];
     states[53] = ["message", "关闭"];
     var size = Number(map.getAttribute("data-size")) || 54;
     for (var slot = 0; slot < size; slot += 1) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FlForge Minecraft 锻造插件中文使用手册：图纸、分类、材料防伪、即时与耗时锻造、锻造台取消返还。">
+  <meta name="description" content="FlForge Minecraft 锻造插件中文使用手册：图纸、分类、材料防伪、即时与耗时锻造、锻造台取消返还、一键领取。">
   <title>FlForge 锻造插件使用手册</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,7 +23,7 @@
       <kbd class="search-key">/</kbd>
       <div class="search-results" id="search-results" hidden></div>
     </div>
-    <span class="version-badge">v1.0.0</span>
+    <span class="version-badge">v1.1.0</span>
   </header>
   <div class="shell">
     <div class="sidebar-scrim" id="sidebar-scrim"></div>
@@ -47,7 +47,7 @@
       </nav>
       <div class="sidebar-foot">
         <span>构建产物</span>
-        <code>target/FlForge-1.0.0.jar</code>
+        <code>target/FlForge-1.1.0.jar</code>
       </div>
     </aside>
     <main class="content" id="article-host">
@@ -100,7 +100,7 @@
               <li><span>2</span><div><strong>进入分类</strong><p>执行 <code>/flforge</code>，从主菜单选择武器、头盔、饰品等分类。</p></div></li>
               <li><span>3</span><div><strong>放入材料</strong><p>锻造页会显示每种材料的“需要 / 拥有”，不足时红色提示。</p></div></li>
               <li><span>4</span><div><strong>开始锻造</strong><p>即时配方直接结算；耗时配方写入锻造台，页面保持打开。</p></div></li>
-              <li><span>5</span><div><strong>领取或取消</strong><p>锻造台左键领取；未完成的右键取消并返还全部材料。</p></div></li>
+              <li><span>5</span><div><strong>领取或取消</strong><p>锻造台左键领取单件；锻造页或锻造台 51 格“一键领取”一次领取全部已完成任务；未完成的右键取消并返还全部材料。</p></div></li>
             </ol>
 
             <h2 id="quick-test">五分钟测试</h2>
@@ -141,7 +141,7 @@
 
             <h2 id="install-steps">安装步骤</h2>
             <ol class="flow-list">
-              <li><span>1</span><div><strong>放入插件</strong><p>把 <code>FlForge-1.0.0.jar</code> 放进服务器 <code>plugins/</code>。</p></div></li>
+              <li><span>1</span><div><strong>放入插件</strong><p>把 <code>FlForge-1.1.0.jar</code> 放进服务器 <code>plugins/</code>。</p></div></li>
               <li><span>2</span><div><strong>启动一次</strong><p>插件会生成默认配置和示例配方，控制台输出配方、分类、材料数量。</p></div></li>
               <li><span>3</span><div><strong>改材料与配方</strong><p>把 <code>materials.yml</code> 和 <code>recipes/*.yml</code> 换成你服里的真实物品。</p></div></li>
               <li><span>4</span><div><strong>重载</strong><p>执行 <code>/flforge reload</code>，不需要重启服务器。</p></div></li>
@@ -220,7 +220,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <pre><code>/flforge give 玩家名 iron_helmet 1
 /give 玩家名 iron_ingot 5</code></pre>
             </div>
-            <p>学习图纸后，在“头盔”分类打开配方并锻造。10 秒倒计时结束后，锻造台会提示完成，左键任务领取精铁头盔。右键未完成任务可取消并返还 5 个铁锭。</p>
+            <p>学习图纸后，在“头盔”分类打开配方并锻造。10 秒倒计时结束后，锻造台会提示完成，左键任务领取精铁头盔，或直接点锻造页 51 格“一键领取”。右键未完成任务可取消并返还 5 个铁锭。</p>
           </section>
 
           <section class="wiki-page" id="blueprint" data-title="图纸与学习" data-group="玩法与配置" hidden>
@@ -492,7 +492,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
                 <span><i class="slot-equipment"></i>结果预览</span>
                 <span><i class="slot-material"></i>材料</span>
                 <span><i class="slot-boost"></i>溢出提示</span>
-                <span><i class="slot-button"></i>开始锻造</span>
+                <span><i class="slot-button"></i>开始锻造 / 一键领取</span>
                 <span><i class="slot-message"></i>导航</span>
               </div>
             </div>
@@ -548,7 +548,18 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <strong>防误触</strong>
               <p>每个玩家有 250ms 的菜单操作冷却（<code>settings.action-cooldown-ms</code>），避免双击造成重复锻造。双击、拖拽、Shift 移入菜单都会被取消。</p>
             </div>
+            <h2 id="gui-claimall">一键领取</h2>
+            <p>锻造页和锻造台都在 51 格放了箱子按钮“一键领取”。按钮副标题实时显示当前可领取数量，点击后领取该玩家所有已完成任务，未完成的任务继续倒计时。</p>
+            <ul class="check-list">
+              <li><strong>只领已完成</strong>：任务结束时间已到才会被领取，未完成的任务不会中断或取消。</li>
+              <li><strong>奖励指令照常执行</strong>：每件任务保存的 commands / reward-commands 都会依次由控制台执行。</li>
+              <li><strong>背包满掉落</strong>：结果物品先尝试放入背包，放不下时掉在脚下并提示。</li>
+              <li><strong>页面不关闭</strong>：领取后原地刷新，可继续锻造或等待下一批完成。</li>
+              <li><strong>自动刷新</strong>：完成通知任务每 5 秒刷新已打开的锻造页和锻造台，按钮数量会从 0 变为实际可领取数。</li>
+            </ul>
+
           </section>
+
           <section class="wiki-page" id="station" data-title="锻造台与计时" data-group="玩法与配置" hidden>
             <header class="page-head">
               <p class="eyebrow">玩法与配置</p>
@@ -561,7 +572,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <li><span>1</span><div><strong>创建</strong><p>检查材料与图纸后扣除材料，把消耗的物品快照存入任务，记录结束时间。</p></div></li>
               <li><span>2</span><div><strong>计时</strong><p>不依赖在线状态；玩家离线时时间照常走。登录后打开锻造台即可看到剩余时间。</p></div></li>
               <li><span>3</span><div><strong>完成通知</strong><p>每 5 秒扫描一次在线玩家，完成时发一次聊天提示并标记已通知。</p></div></li>
-              <li><span>4</span><div><strong>领取</strong><p>左键任务：发放结果物品并执行保存的指令，删除任务。</p></div></li>
+              <li><span>4</span><div><strong>领取</strong><p>左键单件任务，或点 51 格“一键领取”一次领取全部已完成任务：发放结果物品并执行保存的指令，删除任务。</p></div></li>
               <li><span>5</span><div><strong>取消</strong><p>右键未完成任务：按材料快照原样返还，删除任务。</p></div></li>
             </ol>
 
@@ -578,7 +589,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
                 </tbody>
               </table>
             </div>
-            <p>任务图标下方会显示配方名、状态、剩余时间、返还材料数量。完成的任务带附魔光效，未完成的任务显示倒计时。</p>
+            <p>任务图标下方会显示配方名、状态、剩余时间、返还材料数量。完成的任务带附魔光效，未完成的任务显示倒计时。51 格“一键领取”只处理已完成任务，未完成的继续倒计时；锻造台每 5 秒自动刷新一次。</p>
 
             <h2 id="station-cancel">取消与返还</h2>
             <div class="callout callout-key">
@@ -652,7 +663,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
             <p>配方 ID 可以用 <code>/flforge list</code> 查看；Tab 补全支持玩家名和配方 ID。图纸发放给离线玩家会提示找不到在线玩家。</p>
 
             <h2 id="commands-messages">提示文本</h2>
-            <p>所有玩家提示在 <code>messages.yml</code>。支持 <code>%player%</code>、<code>%recipe%</code>、<code>%amount%</code>、<code>%time%</code>、<code>%missing%</code>、<code>%max%</code>、<code>%categories%</code> 等占位符，颜色使用 <code>&amp;</code>。</p>
+            <p>所有玩家提示在 <code>messages.yml</code>。支持 <code>%player%</code>、<code>%recipe%</code>、<code>%amount%</code>、<code>%time%</code>、<code>%missing%</code>、<code>%max%</code>、<code>%categories%</code>、<code>%count%</code>、<code>%pending%</code> 等占位符，颜色使用 <code>&amp;</code>。</p>
             <div class="callout callout-info">
               <strong>重载范围</strong>
               <p><code>/flforge reload</code> 会重新读取 config、messages、materials、categories 和 recipes，不会清空玩家已学图纸或锻造任务。</p>
@@ -745,7 +756,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
                   <tr><td><code>data</code></td><td><code>FlPlayerProfile</code> 保存已学图纸与锻造任务；<code>FlPlayerDataStore</code> 负责 data.yml 的读取、定时保存与原子替换。</td></tr>
                   <tr><td><code>item</code></td><td>物品创建、颜色/声音兼容、材料名称与 lore 匹配、图纸 ID 与物品 Base64 编解码。</td></tr>
                   <tr><td><code>gui</code></td><td><code>FlGuiService</code> 渲染主菜单、分类、图鉴、锻造页、锻造台；<code>FlGuiHolder</code> 标识界面归属；两个 Listener 处理点击、拖拽和图纸右键学习。</td></tr>
-                  <tr><td><code>service</code></td><td><code>FlForgeService</code> 锻造事务：校验权限/图纸/材料，扣除材料快照，即时发奖或写入任务，领取与取消返还。</td></tr>
+                  <tr><td><code>service</code></td><td><code>FlForgeService</code> 锻造事务：校验权限/图纸/材料，扣除材料快照，即时发奖或写入任务，单件领取、一键领取与取消返还。</td></tr>
                   <tr><td><code>util</code></td><td>颜色文本、时间格式化、PDC 与 lore 标签读写。</td></tr>
                 </tbody>
               </table>
@@ -757,7 +768,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <li><strong>开始锻造</strong>：<code>FlForgeService.forge()</code> 检查 <code>flforge.forge</code> 权限、图纸是否已学、锻造台任务是否达到 <code>max-jobs</code>，再按材料定义统计背包。</li>
               <li><strong>扣除材料</strong>：<code>takeMaterials()</code> 只扣除通过 <code>FlNameMatcher</code> 校验的物品，并把实际扣除的 ItemStack 复制成快照保存，取消时按快照原样返还，不按配置重新生成。</li>
               <li><strong>即时或计时</strong>：<code>time: 0</code> 直接发放结果物品并执行奖励指令；<code>time &gt; 0</code> 生成 <code>FlForgeJob</code>（结果图标、材料快照、奖励指令、结束时间）写入玩家档案并落盘。</li>
-              <li><strong>领取与取消</strong>：锻造台左键领取，任务未完成时提示剩余时间；右键取消只允许未完成任务，移除任务并返还快照材料，背包满则掉落在脚下。</li>
+              <li><strong>领取与取消</strong>：锻造台左键领取，任务未完成时提示剩余时间；右键取消只允许未完成任务，移除任务并返还快照材料，背包满则掉落在脚下；一键领取通过 <code>collectAll()</code> 遍历所有已完成任务。</li>
             </ol>
 
             <div class="callout callout-key">
@@ -797,7 +808,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <table>
                 <thead><tr><th>任务</th><th>周期</th><th>行为</th></tr></thead>
                 <tbody>
-                  <tr><td>完成通知</td><td><code>notify-interval-seconds</code>，默认 5 秒</td><td>扫描在线玩家的任务，对刚完成且未通知的任务发送提示并标记 <code>notified</code>，同时刷新已打开的锻造台。</td></tr>
+                  <tr><td>完成通知</td><td><code>notify-interval-seconds</code>，默认 5 秒</td><td>扫描在线玩家的任务，对刚完成且未通知的任务发送提示并标记 <code>notified</code>，同时刷新已打开的锻造台和锻造页。</td></tr>
                   <tr><td>定时保存</td><td><code>save-interval-seconds</code>，默认 60 秒</td><td>把内存中的玩家档案写入 data.yml。</td></tr>
                   <tr><td><code>/flforge reload</code></td><td>手动触发</td><td>重新读取 YAML 并重启以上两个调度；玩家数据保留，不重新加载 data.yml。</td></tr>
                 </tbody>
@@ -829,14 +840,16 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
               <pre><code>mvn -o -DskipTests package</code></pre>
             </div>
-            <p>产物固定为 <code>target/FlForge-1.0.0.jar</code>。当前构建结果：77,980 字节，24 个 Java 类，资源包含 config / messages / materials / categories / recipes/default.yml。</p>
+            <p>产物固定为 <code>target/FlForge-1.1.0.jar</code>。当前构建结果：79,666 字节，24 个 Java 类，资源包含 config / messages / materials / categories / recipes/default.yml。</p>
 
             <h3 id="arch-tested">已执行的验证</h3>
             <ul class="check-list">
               <li>Paper 1.20.1 + Java 21 加载成功：5 个配方、8 个分类、7 种材料；<code>/flforge list</code> 与 <code>/flforge reload</code> 正常。</li>
               <li>图纸发放、右键学习、图纸消失，已学配方进入图鉴。</li>
               <li>即时配方扣 3 铁锭 + 1 木棍并执行 <code>give</code>，界面保持打开；同一页连续锻造 2 次，材料按次扣除。</li>
-              <li>耗时配方进入锻造台，完成通知后左键领取成功；右键取消返还全部材料并从任务列表移除。</li>
+              <li>耗时配方进入锻造台，完成通知后左键领取成功；右键取消返还全部材料并从任务列表移除。
+              <li>一键领取：同一页 2 件完成 + 1 件进行中，领取后头盔 ×2、未完成任务保留；随后领取剩余 1 件；材料 20→5、头盔共 3 件，页面全程不关闭。</li>
+              <li>自动刷新：锻造页按钮从“可领取 0”变为“可领取 2”，点击后归零；临时 3 秒配方配置 <code>give %player% diamond 1</code>，一键领取后钻石 ×1。</li>
               <li>防伪：名称与 lore 正确的自定义材料可锻造；只改名、缺 lore 的假材料提示材料不足。</li>
             </ul>
             <p><strong>未执行：</strong>Paper 1.12.2 运行时实测。本机只有 JDK 11/17/21，没有 Java 8 运行环境；代码按 1.12.2 API 编译，PDC 回退路径已在 1.20.1 上通过强制分支验证，但 1.12 服务端的实际加载仍需在 Java 8 环境复测。</p>
@@ -868,7 +881,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
         </aside>
       </div>
       <footer class="page-footer">
-        <span>FlForge v1.0.0 · Minecraft 1.12 - 1.20</span>
+        <span>FlForge v1.1.0 · Minecraft 1.12 - 1.20</span>
         <span>配置目录：<code>plugins/FlForge/</code></span>
       </footer>
     </main>
