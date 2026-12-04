@@ -23,7 +23,7 @@
       <kbd class="search-key">/</kbd>
       <div class="search-results" id="search-results" hidden></div>
     </div>
-    <span class="version-badge">v1.1.0</span>
+    <span class="version-badge">v1.2.0</span>
   </header>
   <div class="shell">
     <div class="sidebar-scrim" id="sidebar-scrim"></div>
@@ -40,6 +40,7 @@
         <a class="nav-link" href="#recipes" data-page="recipes">配方 recipes</a>
         <a class="nav-link" href="#gui" data-page="gui">界面与槽位</a>
         <a class="nav-link" href="#station" data-page="station">锻造台与计时</a>
+        <a class="nav-link" href="#npc" data-page="npc">NPC 与分类直达</a>
         <p class="nav-label">参考</p>
         <a class="nav-link" href="#commands" data-page="commands">命令与权限</a>
         <a class="nav-link" href="#troubleshooting" data-page="troubleshooting">常见问题</a>
@@ -47,7 +48,7 @@
       </nav>
       <div class="sidebar-foot">
         <span>构建产物</span>
-        <code>target/FlForge-1.1.0.jar</code>
+        <code>target/FlForge-1.2.0.jar</code>
       </div>
     </aside>
     <main class="content" id="article-host">
@@ -141,7 +142,7 @@
 
             <h2 id="install-steps">安装步骤</h2>
             <ol class="flow-list">
-              <li><span>1</span><div><strong>放入插件</strong><p>把 <code>FlForge-1.1.0.jar</code> 放进服务器 <code>plugins/</code>。</p></div></li>
+              <li><span>1</span><div><strong>放入插件</strong><p>把 <code>FlForge-1.2.0.jar</code> 放进服务器 <code>plugins/</code>。</p></div></li>
               <li><span>2</span><div><strong>启动一次</strong><p>插件会生成默认配置和示例配方，控制台输出配方、分类、材料数量。</p></div></li>
               <li><span>3</span><div><strong>改材料与配方</strong><p>把 <code>materials.yml</code> 和 <code>recipes/*.yml</code> 换成你服里的真实物品。</p></div></li>
               <li><span>4</span><div><strong>重载</strong><p>执行 <code>/flforge reload</code>，不需要重启服务器。</p></div></li>
@@ -482,7 +483,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
             <header class="page-head">
               <p class="eyebrow">玩法与配置</p>
               <h1>界面与槽位</h1>
-              <p class="lead">所有菜单都是 54 格箱子界面，使用 InventoryHolder 区分类型。顶部菜单的点击全部取消，Shift 与数字键也无法把物品塞进菜单。</p>
+              <p class="lead">所有菜单都是 27/36/45/54 格箱子界面，使用 InventoryHolder 区分类型。每页的尺寸、标题、内容槽位、按钮槽位和装饰物都在 <code>gui.yml</code> 配置，改完 <code>/flforge reload</code> 生效。顶部菜单的点击全部取消，Shift 与数字键也无法把物品塞进菜单。</p>
             </header>
 
             <h2 id="gui-forge-map">锻造页槽位图</h2>
@@ -497,21 +498,51 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               </div>
             </div>
 
-            <h2 id="gui-main">主菜单</h2>
+            <h2 id="gui-config">gui.yml 自定义</h2>
+            <p>每页都可以单独配置 <code>size</code>、<code>title</code>、<code>content</code>、<code>buttons</code> 与 <code>decorations</code>。按钮填 <code>-1</code> 即隐藏，槽位支持 <code>0-44</code> 区间和 <code>0,2,4</code> 列举。</p>
+            <div class="code-block">
+              <div class="code-head"><span>gui.yml</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>layout:
+  main:
+    size: 54
+    title: '&amp;8锻造 · 主菜单'
+    content: '0-44'
+    buttons:
+      station: 45
+      book: 46
+      prev: 48
+      page: 49
+      next: 50
+      close: 53
+    decorations:
+      - slot: 0
+        material: DIAMOND
+        name: '&amp;b装饰钻石'
+        lore: ['&amp;7来自 gui.yml']
+        action: open_category:helmet</code></pre>
+            </div>
+            <ul class="check-list">
+              <li><strong>可用按钮键</strong>：station / book / back / prev / page / next / close / forge / claim-all / refresh / result / overflow。</li>
+              <li><strong>装饰物 action</strong>：open_category:分类ID、open_recipe:配方ID、open_station、open_book、back、close、page:1 / page:-1。</li>
+              <li><strong>热重载</strong>：改完执行 <code>/flforge reload</code>，已打开的页面刷新后生效，无需重启。</li>
+            </ul>
+
+            <h2 id="gui-main">主菜单默认槽位</h2>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>槽位</th><th>作用</th></tr></thead>
                 <tbody>
-                  <tr><td>10-16 / 19-25 / 28-34 / 37-43</td><td>分类入口（最多 28 个/页）</td></tr>
+                  <tr><td>0-44</td><td>分类入口（默认每页最多 45 个）</td></tr>
                   <tr><td>45</td><td>锻造台</td></tr>
+                  <tr><td>46</td><td>图纸图鉴（只显示已学会和无需图纸配方）</td></tr>
                   <tr><td>48 / 50</td><td>上一页 / 下一页</td></tr>
-                  <tr><td>49</td><td>图纸图鉴（只显示已学会和无需图纸配方）</td></tr>
+                  <tr><td>49</td><td>页码</td></tr>
                   <tr><td>53</td><td>关闭</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <h2 id="gui-recipes">配方列表</h2>
+            <h2 id="gui-recipes">配方列表默认槽位</h2>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>槽位</th><th>作用</th></tr></thead>
@@ -525,21 +556,23 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               </table>
             </div>
 
-            <h2 id="gui-forge">锻造页</h2>
+            <h2 id="gui-forge">锻造页默认槽位</h2>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>槽位</th><th>作用</th></tr></thead>
                 <tbody>
-                  <tr><td>13</td><td>结果预览，附带耗时、图纸状态和说明</td></tr>
-                  <tr><td>27-35</td><td>材料列表，显示需要/拥有，绿色为足够、红色为不足</td></tr>
-                  <tr><td>26</td><td>材料超过 9 种时的溢出提示</td></tr>
+                  <tr><td>4</td><td>结果预览，附带耗时、图纸状态和说明</td></tr>
+                  <tr><td>9-44</td><td>材料列表，显示需要/拥有、材料 ID、物品类型与 lore 要求</td></tr>
+                  <tr><td>8</td><td>材料超过 36 种时的溢出提示</td></tr>
                   <tr><td>45</td><td>返回主菜单</td></tr>
-                  <tr><td>48</td><td>锻造台</td></tr>
+                  <tr><td>46</td><td>锻造台</td></tr>
+                  <tr><td>48</td><td>一键领取</td></tr>
                   <tr><td>49</td><td>开始锻造（未学图纸时显示锁定）</td></tr>
                   <tr><td>53</td><td>关闭</td></tr>
                 </tbody>
               </table>
             </div>
+            <p>材料卡标题保留 <code>materials.yml</code> 中配置的颜色（如 <code>&amp;f铁锭</code>、<code>&amp;8煤炭</code>），副文显示材料 ID、物品类型和必须包含的 lore，材料多时更容易定位。</p>
 
             <h2 id="gui-stay">为什么锻造后不跳转</h2>
             <p>锻造按钮只刷新当前界面里的材料数量和结果状态，不重新打开菜单。玩家可以连续点击铁砧锻造多件；每次都会重新检查材料、图纸和锻造台容量。只有点击“返回”“锻造台”或“关闭”才会离开当前页面。</p>
@@ -549,13 +582,14 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <p>每个玩家有 250ms 的菜单操作冷却（<code>settings.action-cooldown-ms</code>），避免双击造成重复锻造。双击、拖拽、Shift 移入菜单都会被取消。</p>
             </div>
             <h2 id="gui-claimall">一键领取</h2>
-            <p>锻造页和锻造台都在 51 格放了箱子按钮“一键领取”。按钮副标题实时显示当前可领取数量，点击后领取该玩家所有已完成任务，未完成的任务继续倒计时。</p>
+            <p>锻造页与锻造台的 <code>claim-all</code> 槽位（默认 48 / 51）都放了箱子按钮“一键领取”。按钮副标题实时显示当前可领取数量，点击后领取该玩家所有已完成任务，未完成的任务继续倒计时。</p>
             <ul class="check-list">
               <li><strong>只领已完成</strong>：任务结束时间已到才会被领取，未完成的任务不会中断或取消。</li>
               <li><strong>奖励指令照常执行</strong>：每件任务保存的 commands / reward-commands 都会依次由控制台执行。</li>
               <li><strong>背包满掉落</strong>：结果物品先尝试放入背包，放不下时掉在脚下并提示。</li>
               <li><strong>页面不关闭</strong>：领取后原地刷新，可继续锻造或等待下一批完成。</li>
               <li><strong>自动刷新</strong>：完成通知任务每 5 秒刷新已打开的锻造页和锻造台，按钮数量会从 0 变为实际可领取数。</li>
+              <li><strong>槽位可改</strong>：一键领取按钮位置由 <code>gui.yml</code> 的 <code>claim-all</code> 决定，填 -1 可隐藏。</li>
             </ul>
 
           </section>
@@ -614,6 +648,38 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <li>数据文件采用临时文件 + 原子替换，降低写入中断损坏概率。</li>
             </ul>
           </section>
+          <section class="wiki-page" id="npc" data-title="NPC 与分类直达" data-group="玩法与配置" hidden>
+            <header class="page-head">
+              <p class="eyebrow">玩法与配置</p>
+              <h1>NPC 与分类直达</h1>
+              <p class="lead">副本或大厅的 NPC 可以直接把玩家送进某个锻造分类，不需要先进主菜单。</p>
+            </header>
+
+            <h2 id="npc-command">指令</h2>
+            <div class="code-block">
+              <div class="code-head"><span>分类直达</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/flforge category &lt;分类ID&gt;
+/flforge category &lt;分类ID&gt; &lt;玩家&gt;     # 需要 flforge.admin</code></pre>
+            </div>
+            <ul class="check-list">
+              <li><strong>分类ID</strong>：取 <code>categories.yml</code> 的键名，例如 <code>weapon</code>、<code>helmet</code>、<code>accessory</code>。</li>
+              <li><strong>别名</strong>：<code>/flforge cat &lt;分类ID&gt;</code> 同样可用；主命令别名 <code>/dz</code>、<code>/duanzao</code> 也继承。</li>
+              <li><strong>权限</strong>：自己打开需要 <code>flforge.use</code>；对他人执行需要 <code>flforge.admin</code>。</li>
+              <li><strong>未知分类</strong>：提示“未知分类”，不会打开空页面。</li>
+            </ul>
+
+            <h2 id="npc-citizens">Citizens 绑定示例</h2>
+            <p>给 NPC 添加命令时使用 <code>player</code> 执行者（让玩家自己执行，避免权限问题）：</p>
+            <div class="code-block">
+              <div class="code-head"><span>Citizens</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code>/npc command add player /flforge category weapon
+/npc command add player /flforge category helmet</code></pre>
+            </div>
+            <div class="callout callout-info">
+              <strong>提示</strong>
+              <p>如果服务器装了 PlaceholderAPI 或其它 NPC 插件，只要最终执行的是 <code>/flforge category &lt;分类ID&gt;</code>，效果一致。</p>
+            </div>
+          </section>
           <section class="wiki-page" id="commands" data-title="命令与权限" data-group="参考" hidden>
             <header class="page-head">
               <p class="eyebrow">参考</p>
@@ -629,6 +695,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
                   <tr><td><code>/flforge</code></td><td><code>flforge.use</code></td><td>打开锻造主菜单</td></tr>
                   <tr><td><code>/flforge open [玩家]</code></td><td>自己：use；他人：admin</td><td>打开主菜单</td></tr>
                   <tr><td><code>/flforge station [玩家]</code></td><td>自己：station；他人：admin</td><td>打开锻造台</td></tr>
+                  <tr><td><code>/flforge category &lt;分类ID&gt; [玩家]</code></td><td>自己：use；他人：admin</td><td>直接打开指定分类（副本 NPC 绑定用）</td></tr>
                   <tr><td><code>/flforge give &lt;玩家&gt; &lt;配方ID&gt; [数量]</code></td><td><code>flforge.admin</code></td><td>发放图纸</td></tr>
                   <tr><td><code>/flforge learnall &lt;玩家&gt;</code></td><td><code>flforge.admin</code></td><td>解锁全部图纸</td></tr>
                   <tr><td><code>/flforge list</code></td><td>无</td><td>列出已加载配方</td></tr>
@@ -840,7 +907,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
               <pre><code>mvn -o -DskipTests package</code></pre>
             </div>
-            <p>产物固定为 <code>target/FlForge-1.1.0.jar</code>。当前构建结果：79,666 字节，24 个 Java 类，资源包含 config / messages / materials / categories / recipes/default.yml。</p>
+            <p>产物固定为 <code>target/FlForge-1.2.0.jar</code>。当前构建结果：89,139 字节，25 个 Java 类，资源包含 config / gui / messages / materials / categories / recipes/default.yml。</p>
 
             <h3 id="arch-tested">已执行的验证</h3>
             <ul class="check-list">
@@ -851,6 +918,10 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
               <li>一键领取：同一页 2 件完成 + 1 件进行中，领取后头盔 ×2、未完成任务保留；随后领取剩余 1 件；材料 20→5、头盔共 3 件，页面全程不关闭。</li>
               <li>自动刷新：锻造页按钮从“可领取 0”变为“可领取 2”，点击后归零；临时 3 秒配方配置 <code>give %player% diamond 1</code>，一键领取后钻石 ×1。</li>
               <li>防伪：名称与 lore 正确的自定义材料可锻造；只改名、缺 lore 的假材料提示材料不足。</li>
+              <li>1.2.0 自定义布局：主菜单 <code>content</code> 改为 <code>10-34</code>、标题加后缀、0/8 格加装饰物，<code>/flforge reload</code> 后立即生效；装饰物分别跳转头盔分类与锻造台。</li>
+              <li>1.2.0 分类直达：<code>/flforge category helmet</code> 直接打开头盔分类；未知分类返回“未知分类：nope”。</li>
+              <li>1.2.0 材料卡：按 <code>materials.yml</code> 显示配置颜色（铁锭白、煤炭深灰），并显示材料 ID、物品类型与 lore 要求。</li>
+              <li>1.2.0 空锻造台：刷新按钮不再被“空空如也”提示占用，49/51 格按钮均可用。</li>
             </ul>
             <p><strong>未执行：</strong>Paper 1.12.2 运行时实测。本机只有 JDK 11/17/21，没有 Java 8 运行环境；代码按 1.12.2 API 编译，PDC 回退路径已在 1.20.1 上通过强制分支验证，但 1.12 服务端的实际加载仍需在 Java 8 环境复测。</p>
 
@@ -858,7 +929,7 @@ data.yml            玩家已学图纸、锻造任务、材料快照</code></pre
             <div class="compare-grid">
               <div>
                 <h3>加一个分类</h3>
-                <p>在 <code>categories.yml</code> 增加一个 id，设置 <code>name</code>、<code>icon</code>、<code>lore</code>、<code>order</code>。主菜单按 order 排序，超过 28 个自动分页。</p>
+                <p>在 <code>categories.yml</code> 增加一个 id，设置 <code>name</code>、<code>icon</code>、<code>lore</code>、<code>order</code>。主菜单按 order 排序，默认每页 45 个自动分页。</p>
               </div>
               <div>
                 <h3>加一种材料</h3>
